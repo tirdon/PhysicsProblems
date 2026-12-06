@@ -43,7 +43,7 @@ main {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease;
   position: relative;
   overflow: hidden;
 }
@@ -55,10 +55,11 @@ main::before {
   background: linear-gradient(90deg, #38bdf8, #818cf8);
 }
 
-/* Only where a pointer can hover: after a tap the lift would stick. */
+/* Only where a pointer can hover: after a tap the glow would stick. The card
+   glows rather than lifts, so the canvas and timeline never move under the
+   pointer that is using them. */
 @media (hover: hover) {
   main:hover {
-    transform: translateY(-4px);
     box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6),
                 0 0 50px -5px rgba(56, 189, 248, 0.3);
   }
@@ -116,7 +117,6 @@ p {
   font-size: 0.75rem;
   user-select: none;
   -webkit-user-select: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .timeline-header {
@@ -217,7 +217,6 @@ p {
   background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
   border-radius: 3px 0 0 3px;
   pointer-events: none;
-  transition: width 0.05s linear;
 }
 
 .timeline-playhead {
@@ -230,7 +229,6 @@ p {
   transform: translateX(-1px);
   pointer-events: none;
   box-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
-  transition: left 0.05s linear;
   z-index: 3;
 }
 
@@ -715,8 +713,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     height: var(--fold-lower);
     background: var(--bg-color);
   }
-  /* A transformed ancestor would capture the fixed canvas. */
-  main:hover { transform: none; }
   .canvas-container {
     position: fixed;
     z-index: 46;
@@ -743,4 +739,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .canvas-container > .webgpu-note { grid-column: 1; grid-row: 1; }
   .timeline-controller { grid-column: 1; grid-row: 2; margin-top: 0.5rem; }
   .timeline-tracks, .timeline-collapse-btn { display: none; }
+}
+
+/* Less motion: buttons, the track list and the canvas change at once. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
