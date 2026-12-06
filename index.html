@@ -39,7 +39,7 @@
     <div class="canvas-container">
       <canvas id="main-canvas" width="400" height="400"></canvas>
       <p class="webgpu-note" id="webgpuNote" hidden>
-        This animation needs WebGPU, which this browser does not provide.
+        This animation needs WebGPU, which this browser or its graphics hardware does not provide.
         Try a recent Chrome, Edge, or Safari. The worked solution below does not need it.
       </p>
     </div>
@@ -127,7 +127,6 @@
       form.addEventListener("input", update);
       form.addEventListener("submit", (event) => event.preventDefault());
       update();
-      if (!("gpu" in navigator)) document.getElementById("webgpuNote").hidden = false;
     })();
   </script>
 
@@ -135,6 +134,24 @@
   <script type="module">
     import { WebGPURenderer } from './renderer.js';
     import './timeline.js';
+
+    // Without a working WebGPU (no navigator.gpu, or one with no adapter, as on
+    // many Linux and older machines) the animation cannot start: say so, and
+    // hide the empty canvas and its timeline instead of leaving them blank.
+    const unavailable = () => {
+      document.querySelector(".canvas-container").classList.add("webgpu-unavailable");
+      document.getElementById("webgpuNote").hidden = false;
+    };
+    if (!navigator.gpu) unavailable();
+    const create = WebGPURenderer.create;
+    WebGPURenderer.create = async function (...args) {
+      try {
+        return await create.apply(this, args);
+      } catch (error) {
+        unavailable();
+        throw error;
+      }
+    };
     // Make it available globally so Swift can access it via JSObject.global
     window.WebGPURenderer = WebGPURenderer;
   </script>

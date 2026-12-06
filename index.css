@@ -442,6 +442,12 @@ main .hint {
   color: var(--text-primary);
 }
 
+/* Set by the page when WebGPU cannot start: only the note is left. */
+.canvas-container.webgpu-unavailable { display: block; }
+.webgpu-unavailable > #main-canvas,
+.webgpu-unavailable > .timeline-controller,
+.webgpu-unavailable + .hint { display: none; }
+
 .solution,
 .about-build {
   width: 100%;
