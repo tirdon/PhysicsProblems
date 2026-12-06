@@ -351,3 +351,224 @@ p {
   opacity: 0.5;
   font-size: 0.6rem;
 }
+
+/* ─── Site bar, worked solution, and footer ─── */
+
+.site-bar {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+}
+
+.site-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-home img { border-radius: 8px; }
+
+.site-bar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-bar nav a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-bar nav a:hover { color: var(--text-primary); background: rgba(56, 189, 248, 0.1); }
+.site-bar nav a[aria-current] { color: var(--bg-color); background: var(--accent-color); }
+
+a { color: var(--accent-color); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+main .hint {
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.webgpu-note {
+  margin: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.solution,
+.about-build {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 2rem;
+  padding: 2.5rem;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  text-align: left;
+  line-height: 1.65;
+}
+
+.solution h2,
+.about-build h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.solution h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.solution p,
+.about-build p {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.givens {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.givens div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1rem;
+}
+
+.givens dt {
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-top: 0.2rem;
+}
+
+.givens dd { margin: 0; color: var(--text-secondary); }
+
+.steps {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 0 2rem;
+  padding-left: 1.5rem;
+}
+
+.steps li::marker { color: var(--accent-color); font-weight: 600; }
+.steps .katex-display { overflow-x: auto; overflow-y: hidden; color: var(--text-primary); }
+
+.calculator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.calculator h3 { flex: 0 0 100%; margin: 0; font-size: 1rem; font-weight: 600; }
+
+.calculator label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.calculator input,
+.calculator select {
+  min-width: 10rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.6rem;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.calculator output {
+  margin-left: auto;
+  color: var(--accent-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-build .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+}
+
+.about-build code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  background: var(--bg-color);
+  font-size: 0.9em;
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.site-footer p { margin: 0; font-size: inherit; }
+
+@media (max-width: 600px) {
+  body { padding: 1rem; }
+  main, .solution, .about-build { padding: 1.5rem; }
+  .givens div { grid-template-columns: 1fr; gap: 0.25rem; }
+  .calculator output { margin-left: 0; }
+}
+
+/* Phones: shorten the first label so all four links fit on one row. */
+@media (max-width: 480px) {
+  .nav-long { display: none; }
+  .site-bar nav { width: 100%; }
+  .site-bar ul { flex-wrap: nowrap; justify-content: space-between; }
+  .site-bar nav a { padding: 0.4rem 0.6rem; }
+}
+
+@media (max-width: 360px) {
+  .site-bar nav a { padding: 0.4rem 0.45rem; font-size: 0.8125rem; }
+}

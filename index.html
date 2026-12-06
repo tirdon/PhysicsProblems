@@ -3,18 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Physics Problems</title>
-  <meta name="description" content="Interactive physics simulations — pendulum, forces, and more.">
+  <title>Physics Problems — The Simple Pendulum</title>
+  <meta name="description" content="Worked physics problems, animated in Swift compiled to WebAssembly and drawn with WebGPU. First problem: the period of a simple pendulum.">
+  <link rel="icon" href="assets/logo.png">
+  <!-- Must run first: supplies the cross-origin isolation the threaded WebAssembly build needs. -->
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body)"></script>
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
+  <header class="site-bar">
+    <a class="site-home" href="https://thiradonius.web.app/"><img src="assets/logo.png" alt="" width="28" height="28">Thiradon Mueangmo</a>
+    <nav aria-label="Sites">
+      <ul>
+        <li><a href="https://tirdon.github.io/SwiftPortfolio/">Swift<span class="nav-long"> Portfolio</span></a></li>
+        <li><a href="./" aria-current="true">Problems</a></li>
+        <li><a href="https://tirdon.github.io/PhysicsSimulations/">Simulations</a></li>
+        <li><a href="https://tirdon.github.io/PhysicsTutorials/">Tutorials</a></li>
+      </ul>
+    </nav>
+  </header>
+
   <main>
+    <p class="eyebrow">Problem 1 · Oscillations</p>
     <h1>Physics Problems</h1>
     <p>Simple Pendulum — compute period T = 2π√(L / g)</p>
     <div class="canvas-container">
       <canvas id="main-canvas" width="400" height="400"></canvas>
+      <p class="webgpu-note" id="webgpuNote" hidden>
+        This animation needs WebGPU, which this browser does not provide.
+        Try a recent Chrome, Edge, or Safari. The worked solution below does not need it.
+      </p>
     </div>
+    <p class="hint">Hover over the bob to pause it, drag it to move it, and use the timeline to scrub through the animation.</p>
   </main>
+
+  <section class="solution" aria-labelledby="solutionHeading">
+    <h2 id="solutionHeading">Worked solution</h2>
+    <dl class="givens">
+      <div><dt>Given</dt><dd>A bob of mass \(m\) on a light string of length \(L\), released from rest at a small angle \(\theta_0\).</dd></div>
+      <div><dt>Find</dt><dd>The period \(T\) of the swing.</dd></div>
+    </dl>
+    <ol class="steps">
+      <li>
+        <h3>Forces along the arc</h3>
+        <p>The tension acts along the string, so only gravity has a component along the bob’s path: \(-mg\sin\theta\), pointing back towards the bottom.</p>
+      </li>
+      <li>
+        <h3>Newton’s second law</h3>
+        <p>The bob moves along an arc \(s = L\theta\), so</p>
+        $$mL\ddot\theta = -mg\sin\theta \quad\Longrightarrow\quad \ddot\theta = -\frac{g}{L}\sin\theta .$$
+        <p>The mass cancels: every pendulum of the same length swings the same way.</p>
+      </li>
+      <li>
+        <h3>Small angles</h3>
+        <p>For small \(\theta\) (in radians), \(\sin\theta\approx\theta\), and the equation becomes simple harmonic motion:</p>
+        $$\ddot\theta = -\omega^2\theta,\qquad \omega = \sqrt{\frac gL},\qquad \theta(t) = \theta_0\cos\omega t .$$
+      </li>
+      <li>
+        <h3>The period</h3>
+        $$T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{L}{g}} .$$
+        <p>Check the units: \(\sqrt{\mathrm m/(\mathrm{m\,s^{-2}})} = \mathrm s\). The period does not depend on the mass, and for small swings not on the amplitude either.</p>
+      </li>
+      <li>
+        <h3>Numbers</h3>
+        <p>The animation swings with a period of 2.4 s. On Earth (\(g = 9.81\ \mathrm{m\,s^{-2}}\)) that is a pendulum of length \(L = g\,(T/2\pi)^2 \approx 1.43\ \mathrm m\). Its amplitude, 0.28 rad (16°), makes the true period only about 0.5 % longer than the formula: see <a href="https://tirdon.github.io/PhysicsTutorials/pendulum.html">the pendulum beyond small angles</a>.</p>
+      </li>
+    </ol>
+
+    <form class="calculator" id="periodCalculator" aria-labelledby="calculatorHeading">
+      <h3 id="calculatorHeading">Try your own numbers</h3>
+      <label>Length L (m)<input type="number" id="pendulumLength" name="pendulumLength" min="0.01" max="1000" step="0.01" value="1.43" required></label>
+      <label>Gravity g
+        <select id="gravity" name="gravity">
+          <option value="9.81">Earth · 9.81 m/s²</option>
+          <option value="1.62">Moon · 1.62 m/s²</option>
+          <option value="3.71">Mars · 3.71 m/s²</option>
+          <option value="24.79">Jupiter · 24.79 m/s²</option>
+        </select>
+      </label>
+      <output name="period" for="pendulumLength gravity" aria-live="polite">T = 2.40 s</output>
+    </form>
+  </section>
+
+  <section class="about-build" aria-labelledby="buildHeading">
+    <h2 id="buildHeading">How it is built</h2>
+    <p>The scene is written in Swift with an entity–component–system engine (<code>PhysicsEngine</code>) and compiled to WebAssembly with <a href="https://github.com/swiftwasm/JavaScriptKit">JavaScriptKit</a>. A small WebGPU renderer draws circles, lines and arrows, and the timeline lets you scrub through each animation clip.</p>
+    <p class="links">
+      <a href="https://github.com/tirdon/PhysicsProblems">Source on GitHub ↗</a>
+      <a href="https://tirdon.github.io/PhysicsSimulations/pendulum.html">Driven pendulum simulation ↗</a>
+      <a href="https://tirdon.github.io/PhysicsTutorials/">Tutorials ↗</a>
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <p>Physics Problems by <a href="https://thiradonius.web.app/">Thiradon Mueangmo</a> · released into the public domain</p>
+  </footer>
+
+  <script>
+    // Period calculator: T = 2π√(L/g)
+    (() => {
+      const form = document.getElementById("periodCalculator");
+      const update = () => {
+        const length = Number(form.elements.pendulumLength.value);
+        const gravity = Number(form.elements.gravity.value);
+        form.elements.period.value = length > 0 ? `T = ${(2 * Math.PI * Math.sqrt(length / gravity)).toFixed(2)} s` : "T = –";
+      };
+      form.addEventListener("input", update);
+      form.addEventListener("submit", (event) => event.preventDefault());
+      update();
+      if (!("gpu" in navigator)) document.getElementById("webgpuNote").hidden = false;
+    })();
+  </script>
 
   <!-- Load WebGPU renderer and Timeline controller, expose on global scope for Swift WASM -->
   <script type="module">
