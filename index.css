@@ -19,6 +19,7 @@ body {
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -502,6 +503,9 @@ main .hint {
   padding-left: 1.5rem;
 }
 
+/* A grid item is as wide as its widest formula unless allowed to shrink;
+   the formulas scroll sideways instead. */
+.steps > li { min-width: 0; }
 .steps li::marker { color: var(--accent-color); font-weight: 600; }
 .steps .katex-display { overflow-x: auto; overflow-y: hidden; color: var(--text-primary); }
 
@@ -597,3 +601,143 @@ main .hint {
 @media (max-width: 360px) {
   .site-bar nav a { padding: 0.4rem 0.45rem; font-size: 0.8125rem; }
 }
+
+/* ─── Every screen: flip phones, short windows, foldables ─── */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* No lift on hover where there is no hover (it sticks after a tap). */
+@media (hover: none) {
+  main:hover { transform: none; }
+}
+
+/* Flip phones and cover screens (about 240-300 px wide). */
+@media (max-width: 300px) {
+  body { padding: 0.6rem; }
+  .site-bar { margin-bottom: 1rem; }
+  .site-home { font-size: 0.8125rem; }
+  main, .solution, .about-build { padding: 1rem; border-radius: 1rem; }
+  h1 { font-size: 1.85rem; }
+  main > p { font-size: 1rem; margin-bottom: 1.25rem; }
+  .canvas-container { padding: 0.25rem; }
+  .timeline-label { display: none; }
+  .solution h2, .about-build h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+  .steps { padding-left: 1.1rem; }
+  .calculator { padding: 1rem; }
+  .calculator label { flex: 1 1 100%; }
+  .calculator input, .calculator select { min-width: 0; width: 100%; }
+}
+
+/* Short, wide screens (phones on their side, short windows): the timeline goes
+   beside the square canvas, and the canvas is sized to the height so the
+   whole animation fits on screen. */
+@media (max-height: 600px) and (min-aspect-ratio: 5/4) and (min-width: 520px) {
+  body { padding: 1rem 1.5rem; }
+  .site-bar { margin-bottom: 1rem; }
+  main { padding: 1.25rem 1.5rem; }
+  h1 { font-size: 2rem; }
+  main > p { margin-bottom: 1.25rem; }
+  .canvas-container {
+    display: grid;
+    grid-template-columns: min(100dvh - 3.5rem, 500px) minmax(200px, 300px);
+    column-gap: 0.75rem;
+    align-items: end;
+    width: auto;
+    max-width: 100%;
+  }
+  #main-canvas { grid-row: 1 / span 2; }
+  .canvas-container > .webgpu-note { grid-column: 2; grid-row: 1; align-self: start; }
+  .timeline-controller { grid-column: 2; grid-row: 2; margin-top: 0; }
+}
+
+/* Foldable, book posture (two screens side by side): the animation on the
+   left screen, the worked solution on the right; nothing sits on the hinge. */
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --fold-pad: 24px;
+    --fold-hinge: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    --fold-col-1: calc(env(viewport-segment-width 0 0) - 2 * var(--fold-pad));
+    --fold-col-2: calc(env(viewport-segment-width 1 0) - 2 * var(--fold-pad));
+    --fold-gutter: calc(var(--fold-hinge) + 2 * var(--fold-pad));
+  }
+  body {
+    display: grid;
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: var(--fold-gutter);
+    align-content: start;
+    align-items: start;
+    justify-content: start;
+    padding: 1.5rem var(--fold-pad);
+  }
+  .site-bar {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    column-gap: var(--fold-gutter);
+    max-width: none;
+    margin-bottom: 1.5rem;
+  }
+  .site-bar nav { grid-column: 2; min-width: 0; }
+  .site-bar ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .site-bar ul::-webkit-scrollbar { display: none; }
+  .nav-long { display: none; }
+  main { grid-column: 1; grid-row: 2; max-width: none; padding: 1.5rem; }
+  .about-build { grid-column: 1; grid-row: 3; max-width: none; padding: 1.5rem; }
+  .site-footer { grid-column: 1; grid-row: 4; }
+  .solution { grid-column: 2; grid-row: 2 / 6; max-width: none; margin-top: 0; padding: 1.5rem; }
+}
+
+/* Foldable, tabletop posture (two screens stacked, the lower one flat): the
+   animation and its timeline stay on the upper screen while the page scrolls
+   on the lower one. */
+@media (vertical-viewport-segments: 2) {
+  :root {
+    --fold-top: env(viewport-segment-height 0 0);
+    --fold-lower: env(viewport-segment-top 0 1);
+  }
+  body { padding-top: calc(var(--fold-lower) + 1rem); }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 45;
+    height: var(--fold-lower);
+    background: var(--bg-color);
+  }
+  /* A transformed ancestor would capture the fixed canvas. */
+  main, main:hover { transform: none; }
+  .canvas-container {
+    position: fixed;
+    z-index: 46;
+    top: 12px;
+    inset-inline: 0;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: calc(var(--fold-top) - 40px) minmax(200px, 320px);
+    column-gap: 0.75rem;
+    align-items: end;
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    max-height: calc(var(--fold-top) - 24px);
+  }
+  #main-canvas { grid-row: 1 / span 2; }
+  .canvas-container > .webgpu-note { grid-column: 2; grid-row: 1; align-self: start; }
+  .timeline-controller { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .timeline-tracks { max-height: calc(var(--fold-top) - 160px); }
+}
+
+/* Tabletop on a narrow phone (a flip phone half open): too narrow for the
+   timeline beside the canvas, so it goes underneath. Its track list is hidden
+   there to keep everything on the upper screen. */
+@media (vertical-viewport-segments: 2) and (max-width: 700px) {
+  .canvas-container {
+    grid-template-columns: min(var(--fold-top) - 150px, 100vw - 40px);
+    justify-content: center;
+  }
+  #main-canvas { grid-row: 1; }
+  .canvas-container > .webgpu-note { grid-column: 1; grid-row: 1; }
+  .timeline-controller { grid-column: 1; grid-row: 2; margin-top: 0.5rem; }
+  .timeline-tracks, .timeline-collapse-btn { display: none; }
+}
+
