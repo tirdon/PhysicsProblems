@@ -37,7 +37,10 @@ GitHub Pages cannot send custom headers, so `coi-serviceworker.js` adds the cros
 
 ## Related sites
 
+The navigation bar and the footer's site links come from the family kit on the main site (`https://thiradonius.web.app/family/family.js`), which reads one registry of sites and frameworks: [MainWebsite `family/registry.js`](https://github.com/tirdon/MainWebsite/blob/main/family/registry.js). To add or rename a site, edit the registry; every page picks it up. The links written into each page are fallbacks that show if the kit cannot be reached.
+
 - [thiradonius.web.app](https://thiradonius.web.app): CV and featured demos
 - [Physics Simulations](https://tirdon.github.io/PhysicsSimulations/): interactive simulation lab
 - [Physics Tutorials](https://tirdon.github.io/PhysicsTutorials/): the methods behind the simulations
 - [Swift Portfolio](https://tirdon.github.io/SwiftPortfolio/)
+- [Physica](https://tirdon.github.io/Physica/): the Swift framework for scripted maths animation

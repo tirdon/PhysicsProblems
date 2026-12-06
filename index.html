@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-family-site="physics-problems">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,16 +14,20 @@
   <!-- Inter, loaded with CORS so it passes the cross-origin isolation the WebAssembly build needs. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;display=swap" crossorigin="anonymous">
   <link rel="stylesheet" href="index.css">
+  <!-- Family kit: fills the site links below from one registry on the main site. -->
+  <script type="module" src="https://thiradonius.web.app/family/family.js"></script>
 </head>
 <body>
   <header class="site-bar">
     <a class="site-home" href="https://thiradonius.web.app/"><img src="assets/logo.png" alt="" width="28" height="28">Thiradon Mueangmo</a>
     <nav aria-label="Sites">
-      <ul>
+      <ul data-family-render data-family-current-href="./">
+        <template><li><a data-family-href="url" data-family-text="nav"></a></li></template>
         <li><a href="https://tirdon.github.io/SwiftPortfolio/">Swift<span class="nav-long"> Portfolio</span></a></li>
-        <li><a href="./" aria-current="true">Problems</a></li>
+        <li><a href="./" aria-current="page">Problems</a></li>
         <li><a href="https://tirdon.github.io/PhysicsSimulations/">Simulations</a></li>
         <li><a href="https://tirdon.github.io/PhysicsTutorials/">Tutorials</a></li>
+        <li><a href="https://tirdon.github.io/Physica/">Physica</a></li>
       </ul>
     </nav>
   </header>
@@ -102,6 +106,13 @@
 
   <footer class="site-footer">
     <p>Physics Problems by <a href="https://thiradonius.web.app/">Thiradon Mueangmo</a> · released into the public domain</p>
+    <ul class="footer-links" data-family-render data-family-home data-family-exclude="current">
+      <template><li><a data-family-href="url" data-family-text="name"></a></li></template>
+      <li data-family-keep><a href="https://github.com/tirdon/PhysicsProblems">Source on GitHub</a></li>
+      <li><a href="https://tirdon.github.io/PhysicsSimulations/">Simulation lab</a></li>
+      <li><a href="https://tirdon.github.io/PhysicsTutorials/">Tutorials</a></li>
+      <li><a href="https://thiradonius.web.app/">Main site</a></li>
+    </ul>
   </footer>
 
   <script>

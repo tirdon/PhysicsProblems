@@ -397,6 +397,21 @@ p {
 .site-bar nav a:hover { color: var(--text-primary); background: rgba(56, 189, 248, 0.1); }
 .site-bar nav a[aria-current] { color: var(--bg-color); background: var(--accent-color); }
 
+/* When the links do not fit, the row scrolls sideways; the kit marks the ends
+   that have more links past them (data-family-fade) and they fade out. */
+.site-bar ul[data-family-fade="end"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.site-bar ul[data-family-fade="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px);
+  mask-image: linear-gradient(to right, transparent, #000 28px);
+}
+.site-bar ul[data-family-fade="start end"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
 a { color: var(--accent-color); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 2px solid var(--accent-color);
@@ -552,6 +567,17 @@ main .hint {
 
 .site-footer p { margin: 0; font-size: inherit; }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-links a { color: var(--text-secondary); text-decoration: none; }
+.footer-links a:hover { color: var(--accent-color); text-decoration: underline; }
+
 @media (max-width: 600px) {
   body { padding: 1rem; }
   main, .solution, .about-build { padding: 1.5rem; }
@@ -559,11 +585,12 @@ main .hint {
   .calculator output { margin-left: 0; }
 }
 
-/* Phones: shorten the first label so all four links fit on one row. */
+/* Phones: shorten the first label so the links fit; the row scrolls sideways if not. */
 @media (max-width: 480px) {
   .nav-long { display: none; }
   .site-bar nav { width: 100%; }
-  .site-bar ul { flex-wrap: nowrap; justify-content: space-between; }
+  .site-bar ul { flex-wrap: nowrap; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .site-bar ul::-webkit-scrollbar { display: none; }
   .site-bar nav a { padding: 0.4rem 0.6rem; }
 }
 
